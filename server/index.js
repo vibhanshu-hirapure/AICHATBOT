@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 8000;
 
 // app.use(cors({ origin: "http://localhost:5173" }));
 
-cont allowedOrigins = [
+const allowedOrigins = [
     "http://localhost:5173"
     process.env.CLIENT_URL?.replace(/\/$/,""),
 
