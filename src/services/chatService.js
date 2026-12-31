@@ -1,4 +1,10 @@
-const API_URL = "http://localhost:8000/api/chat";
+// const API_URL = "http://localhost:8000/api/chat";
+const BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:8000"
+).replace(/\/$/, "");
+
+const API_URL = `${BASE_URL}/api/chat`;
+
 
 export async function streamChat({ messages, onChunk, signal }) {
   const response = await fetch(API_URL, {

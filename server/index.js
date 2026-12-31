@@ -8,7 +8,19 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8000;
 
-app.use(cors({ origin: "http://localhost:5173" }));
+// app.use(cors({ origin: "http://localhost:5173" }));
+
+cont allowedOrigins = [
+    "http://localhost:5173"
+    process.env.CLIENT_URL?.replace(/\/$/,""),
+
+].filter(Boolean);
+app.use(
+    cors({origin: allowedOrigins,})
+
+);
+
+
 app.use(express.json());
 
 const groq = new OpenAI({
